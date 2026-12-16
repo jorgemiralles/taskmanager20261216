@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
   <title>Task Manager</title>
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/storage.js" defer></script>
@@ -10,7 +11,10 @@
 </head>
 <body>
   <main>
-    <h1>Task Manager</h1>
+    <header class="app-header">
+      <h1>Task Manager</h1>
+      <p>Keep track of your work.</p>
+    </header>
     <p id="app-error" class="app-error" role="alert" hidden></p>
 
     <section aria-labelledby="form-heading">
@@ -18,25 +22,30 @@
       <form id="task-form" novalidate>
         <fieldset id="form-fields">
           <label for="title">Title</label>
-          <input id="title" name="title" maxlength="100" required aria-describedby="title-error">
+          <input id="title" name="title" placeholder="What needs to be done?" maxlength="100" required aria-describedby="title-error">
           <p id="title-error" class="field-error"></p>
 
-          <label for="date">Date</label>
-          <input id="date" name="date" type="date" required aria-describedby="date-error">
-          <p id="date-error" class="field-error"></p>
+          <div class="field-row">
+            <div>
+              <label for="date">Date</label>
+              <input id="date" name="date" type="date" required aria-describedby="date-error">
+              <p id="date-error" class="field-error"></p>
+            </div>
+            <div>
+              <label for="status">Status</label>
+              <select id="status" name="status">
+                <option>Pending</option>
+                <option>In Progress</option>
+                <option>Done</option>
+              </select>
+            </div>
+          </div>
 
           <label for="description">Description</label>
-          <textarea id="description" name="description" rows="3" maxlength="500"></textarea>
-
-          <label for="status">Status</label>
-          <select id="status" name="status">
-            <option>Pending</option>
-            <option>In Progress</option>
-            <option>Done</option>
-          </select>
+          <textarea id="description" name="description" rows="3" maxlength="500" placeholder="Add details (optional)"></textarea>
 
           <div class="buttons">
-            <button type="submit" class="primary">Save</button>
+            <button type="submit" class="primary">Save task</button>
             <button type="button" id="cancel-button" hidden>Cancel</button>
           </div>
         </fieldset>

@@ -93,11 +93,18 @@ function render() {
     const actions = createCell('Actions', '');
     actions.append(...['View', 'Edit', 'Delete'].map((action) => createButton(action, task)));
 
+    const badge = document.createElement('span');
+    badge.className = 'badge';
+    badge.dataset.status = task.status;
+    badge.textContent = task.status;
+    const status = createCell('Status', '');
+    status.append(badge);
+
     const row = document.createElement('tr');
     row.append(
       createCell('Title', task.title),
       createCell('Date', task.date),
-      createCell('Status', task.status),
+      status,
       actions,
     );
     return row;
