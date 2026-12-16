@@ -1,26 +1,18 @@
-# AGENTS.md
+## Project overview
 
-Guidance for AI coding agents working in this repository.
+A Task Management CRUD application: users create, view, update and delete tasks
+to keep track of their work. Each task has a title, a date, a description and a
+status.
 
-## Project status
+## Project layout
 
-New repository with no source code yet. The directory name (`taskmanager20261216`)
-suggests a task manager application, but its scope, language and framework have
-not been decided. Ask before assuming any of them.
+- `specs/start/taskadmin.feature`: Gherkin user story and scenarios for creating,
+  viewing, updating and deleting tasks.
 
 ## Git
 
 - Default branch: `main`.
 - Branch before committing changes, once `main` has its first commit.
 - Commit or push only when asked.
-- Never commit secrets, such as `.env` files or credentials.
 
-## Keeping this file current
 
-When the following are established, add them here with exact commands and paths:
-
-- Purpose and main features
-- Tech stack and versions
-- Project layout
-- Setup, build, run, test and lint commands
-- Code style and conventions
