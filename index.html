@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task Manager</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/storage.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Task Manager</h1>
+    <p id="app-error" class="app-error" role="alert" hidden></p>
+
+    <section aria-labelledby="form-heading">
+      <h2 id="form-heading">New task</h2>
+      <form id="task-form" novalidate>
+        <fieldset id="form-fields">
+          <label for="title">Title</label>
+          <input id="title" name="title" maxlength="100" required aria-describedby="title-error">
+          <p id="title-error" class="field-error"></p>
+
+          <label for="date">Date</label>
+          <input id="date" name="date" type="date" required aria-describedby="date-error">
+          <p id="date-error" class="field-error"></p>
+
+          <label for="description">Description</label>
+          <textarea id="description" name="description" rows="3" maxlength="500"></textarea>
+
+          <label for="status">Status</label>
+          <select id="status" name="status">
+            <option>Pending</option>
+            <option>In Progress</option>
+            <option>Done</option>
+          </select>
+
+          <div class="buttons">
+            <button type="submit" class="primary">Save</button>
+            <button type="button" id="cancel-button" hidden>Cancel</button>
+          </div>
+        </fieldset>
+      </form>
+    </section>
+
+    <section aria-labelledby="list-heading">
+      <h2 id="list-heading">Tasks</h2>
+      <p id="empty-message" hidden>No tasks yet</p>
+      <table id="task-table" hidden>
+        <thead>
+          <tr>
+            <th scope="col">Title</th>
+            <th scope="col">Date</th>
+            <th scope="col">Status</th>
+            <th scope="col">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="task-rows"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <dialog id="task-dialog" aria-labelledby="dialog-heading">
+    <h2 id="dialog-heading">Task details</h2>
+    <dl>
+      <dt>Title</dt>
+      <dd id="detail-title"></dd>
+      <dt>Date</dt>
+      <dd id="detail-date"></dd>
+      <dt>Description</dt>
+      <dd id="detail-description"></dd>
+      <dt>Status</dt>
+      <dd id="detail-status"></dd>
+    </dl>
+    <form method="dialog">
+      <button>Close</button>
+    </form>
+  </dialog>
+</body>
+</html>

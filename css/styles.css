@@ -1,0 +1,178 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  color: #1c2128;
+  background: #f4f5f7;
+}
+
+main {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+section {
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  background: #fff;
+  border: 1px solid #d0d7de;
+  border-radius: 8px;
+}
+
+h2 {
+  margin-top: 0;
+  font-size: 1.25rem;
+}
+
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+label {
+  display: block;
+  margin-top: 0.75rem;
+  font-weight: 600;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 0.5rem;
+  font: inherit;
+  border: 1px solid #6e7781;
+  border-radius: 4px;
+}
+
+textarea {
+  resize: vertical;
+}
+
+[aria-invalid="true"] {
+  border-color: #b42318;
+}
+
+.field-error {
+  margin: 0.25rem 0 0;
+  color: #b42318;
+}
+
+.field-error:empty {
+  display: none;
+}
+
+.app-error {
+  padding: 0.75rem;
+  color: #b42318;
+  background: #fef3f2;
+  border: 1px solid #b42318;
+  border-radius: 4px;
+}
+
+button {
+  padding: 0.4rem 0.9rem;
+  font: inherit;
+  background: #fff;
+  border: 1px solid #6e7781;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+button.primary {
+  color: #fff;
+  background: #0b5cad;
+  border-color: #0b5cad;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.buttons {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.5rem;
+  text-align: left;
+  border-bottom: 1px solid #d0d7de;
+}
+
+td:first-child {
+  overflow-wrap: anywhere;
+}
+
+td:nth-child(2) {
+  white-space: nowrap;
+}
+
+td button {
+  margin: 0.125rem 0.25rem 0.125rem 0;
+}
+
+dialog {
+  width: min(32rem, calc(100% - 2rem));
+  border: 1px solid #d0d7de;
+  border-radius: 8px;
+}
+
+dt {
+  font-weight: 600;
+}
+
+dd {
+  margin: 0 0 0.75rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 599px) {
+  table,
+  tbody,
+  tr,
+  td {
+    display: block;
+  }
+
+  thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  tr {
+    margin-bottom: 0.75rem;
+    border: 1px solid #d0d7de;
+    border-radius: 6px;
+  }
+
+  td::before {
+    content: attr(data-label) ": ";
+    font-weight: 600;
+  }
+
+  td:last-child {
+    border-bottom: 0;
+  }
+}
